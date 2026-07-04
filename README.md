@@ -53,8 +53,12 @@ Bước 3: Thiết Kế Thử Nghiệm **A/B Testing**
   * *Recall (Khả năng bắt trúng khách churn):* Giữ ở mức ổn định cao, giúp tối ưu hóa điểm F1-score tổng thể và hạn chế việc bỏ sót khách hàng sắp rời bỏ.
 
 ![alt text](figures/image-1.png)
+### 2. Nguyên nhân tăng tỷ lệ rời bỏ
+Months_Inactive (Số tháng không hoạt động)
 
-### 2. Hiệu quả Chiến dịch Giữ chân khách hàng (A/B Testing)
+User_Level (Hạng thành viên)
+
+### 3. Hiệu quả Chiến dịch Giữ chân khách hàng (A/B Testing)
 Kết quả kiểm định Chi-square (với P-value < 0.05) khẳng định các chiến dịch Marketing có tác động làm thay đổi rõ rệt tỷ lệ churn thực tế của người dùng:
 
 ![alt text](figures/image.png)
