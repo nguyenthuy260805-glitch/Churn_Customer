@@ -3,7 +3,21 @@ import numpy as np
 import joblib  # Thư viện dùng để load file .pkl
 from sklearn.preprocessing import StandardScaler
 # hàm để load dữ liệu cho EDA
-def load_eda_data(file_path = "data_raw.csv", sep = ";"):
+import os
+import pandas as pd
+
+# 1. Lấy đường dẫn tuyệt đối của thư mục 'src' (nơi chứa file data_pipeline.py này)
+src_dir = os.path.dirname(os.path.abspath(__file__))
+
+# 2. Đi ngược ra ngoài 1 cấp để lấy đường dẫn thư mục gốc 'FINAL PROJECT C3'
+project_root = os.path.dirname(src_dir)
+
+def load_eda_data(file_path="data_raw.csv", sep=";"):
+    # Nếu file_path truyền vào chỉ là tên file thuần túy (đường dẫn tương đối)
+    if not os.path.isabs(file_path):
+        # Tự động gộp nối với thư mục gốc dự án để ra đường dẫn tuyệt đối chính xác
+        file_path = os.path.join(project_root, file_path)
+        
     df = pd.read_csv(file_path, sep=sep)
     return df
 # hàm để load dữ liệu cho training
